@@ -1,0 +1,246 @@
+:root {
+  --navy: #0f172a;
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --accent: #f59e0b;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --radius: 14px;
+  --shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, var(--navy), #1e3a8a);
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2.4rem;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+header p {
+  color: #cbd5e1;
+  font-size: 1.05rem;
+}
+
+/* Navigation */
+nav {
+  background: var(--blue);
+  padding: 0 20px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+nav a {
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 16px 22px;
+  border-bottom: 3px solid transparent;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+nav a:hover {
+  background: var(--blue-dark);
+  border-bottom-color: var(--accent);
+}
+
+/* Main content */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 40px 30px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+main h2 {
+  color: var(--navy);
+  font-size: 1.8rem;
+  margin-bottom: 14px;
+}
+
+main h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin: 10px auto 0;
+}
+
+main p {
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin-top: 16px;
+}
+
+/* Student and course cards */
+.student-card,
+.course-card {
+  background: #f8fafc;
+  padding: 20px 24px;
+  margin: 16px auto;
+  max-width: 560px;
+  border-radius: 12px;
+  border-left: 5px solid var(--blue);
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.student-card:hover,
+.course-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+
+.student-card h3,
+.course-card h3 {
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+/* Footer */
+footer {
+  background: var(--navy);
+  color: #cbd5e1;
+  text-align: center;
+  padding: 22px;
+  font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  nav a {
+    padding: 12px 14px;
+  }
+
+  main {
+    margin: 20px 12px;
+    padding: 24px 16px;
+    width: auto;
+  }
+}
+/* Contact Form */
+
+.contact-container {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.contact-container h2 {
+    color: #172554;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.contact-container > p {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.contact-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-container label {
+    font-weight: bold;
+}
+
+.contact-container input,
+.contact-container textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.contact-container textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.contact-container input:focus,
+.contact-container textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.contact-container button {
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.contact-container button:hover {
+    background: #172554;
+}
+
+.contact-container button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-status {
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .contact-container {
+        margin: 20px;
+        padding: 20px;
+    }
+}
